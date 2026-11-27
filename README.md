@@ -179,3 +179,5 @@ The source has been statically parsed to check JS/JSX syntax. This workspace cou
 ### Service cards and appointment flow
 
 The service cards on the public home page and patient services page are interactive. Guests are directed to sign up. Signed-in patients are directed to appointment booking with an appropriate consultation department preselected where available. The selected service is shown in the booking page and included in the appointment notes. Diagnostic tests themselves are not directly scheduled through this demo's consultation booking form.
+# MediNest-Doctor-Appointment-Module5-Capstone
+MediNest is a full-stack doctor appointment booking platform built with React, Redux, Tailwind CSS, Node.js, Express.js, and MongoDB. Features include patient authentication, doctor discovery, appointment booking, profile management, healthcare services, and a responsive dashboard.
