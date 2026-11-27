@@ -1,5 +1,9 @@
 import dns from "node:dns";
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+// Use Google DNS only for local development
+if (process.env.NODE_ENV !== "production") {
+  dns.setServers(["8.8.8.8", "8.8.4.4"]);
+}
 import 'dotenv/config';
 import app from './app.js';
 import { connectDatabase } from './config/database.js';
