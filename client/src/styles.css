@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-ink antialiased bg-canvas; }
+  button, input, select, textarea { font: inherit; }
+  button { @apply disabled:cursor-not-allowed disabled:opacity-60; }
+  :focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+}
+@layer components {
+  .card { @apply bg-white border border-[#ececf6] rounded-[24px] shadow-card; }
+  .eyebrow { @apply text-xs text-brand-700 font-extrabold tracking-[.14em] uppercase; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 bg-brand-700 hover:bg-brand-800 transition-colors text-white font-bold px-5 py-3 rounded-xl text-sm shadow-[0_8px_22px_rgba(109,40,217,.17)]; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 bg-brand-50 border border-brand-100 hover:bg-brand-100 text-brand-700 transition-colors font-bold px-5 py-3 rounded-xl text-sm; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 transition-colors font-bold px-5 py-3 rounded-xl text-sm; }
+  .btn-danger { @apply inline-flex items-center justify-center gap-1.5 bg-red-50 hover:bg-red-100 text-red-600 transition-colors font-bold px-3 py-2 rounded-xl text-xs; }
+  .field { @apply flex flex-col gap-2; }
+  .field-label { @apply text-[13px] text-gray-700 font-semibold; }
+  .input { @apply w-full rounded-xl px-4 py-3 min-h-[47px] bg-white border border-[#e4e4ef] text-sm text-ink outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100 transition placeholder:text-gray-400; }
+  .nav-item { @apply flex items-center gap-3 rounded-xl text-sm text-[#67708a] px-3.5 py-3 font-semibold hover:bg-brand-50 hover:text-brand-700 transition-colors; }
+  .nav-active { @apply bg-brand-700 text-white shadow-[0_6px_15px_rgba(109,40,217,.15)] hover:bg-brand-700 hover:text-white; }
+  .icon-button { @apply w-10 h-10 grid place-items-center rounded-xl text-gray-600 bg-gray-50 hover:bg-brand-50 hover:text-brand-700 transition-colors; }
+}
+@keyframes float { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-10px)} }
+.floating { animation: float 5s ease-in-out infinite; }
+.nice-grid { background-image: radial-gradient(circle at center, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 22px 22px; }
