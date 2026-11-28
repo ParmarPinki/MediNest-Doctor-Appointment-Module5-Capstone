@@ -1,183 +1,187 @@
-# MediNest — Doctor Appointment Booking Portal
+# MediNest - Doctor Appointment Booking Portal
 
-A complete **Full Stack Web Development capstone project** based on the supplied Doctor Appointment specification and screen references. Patients can register, log in, manage a profile, book doctor appointments, upload reports, review their appointment cards, cancel upcoming bookings, browse hospital services, and discover doctors by department or specialty.
+MediNest is a full-stack doctor appointment booking application built as a Full Stack Web Development capstone project. Patients can create an account, explore doctors and healthcare services, manage their profile, book appointments, upload reports, and view or cancel upcoming appointments from a responsive dashboard.
 
-> **Educational/demo application.** The doctor directory and services are illustrative seeded data. This is **not** a production healthcare system, real clinic, telemedicine service, or HIPAA-compliant medical records solution. Do not upload real sensitive health information to a public demo.
+> **Educational demo:** Doctors and services are illustrative sample records, not real providers. MediNest is not a production healthcare or telemedicine system. Please do not upload real medical records or other sensitive health information to the public demo.
 
-## Features and requirement mapping
+## Live application
 
-| Requested feature | Included implementation |
+| Resource | Link |
 |---|---|
-| Patient registration | Name, phone, email, password; server/client validation; password hashing |
-| Login | JWT-based authentication, protected routes, login success toast |
-| Patient dashboard | Default route after login; top nav, collapsible side menu, avatar, profile form, logout |
-| My profile | Edit personal details; upload JPEG/PNG/WebP photo (2 MB max) |
-| Book appointment | Department, specific doctor, date, time, comments, optional medical report, MongoDB persistence |
-| My appointments | GET only authenticated patient's bookings; cards, year/status filters, cancel, download own report |
-| Services | GET seeded services (healthcare, CT/X-ray, lab, gynae, Ayurveda, dental); clickable cards link to booking |
-| Our Doctors | Public `/doctors` and patient `/dashboard/doctors` directories; search/department filters, featured doctor cards, doctor-specific booking |
-| SPA | React 18 + Vite + React Router |
-| State management | Redux Toolkit + React Redux; Redux thunk included by `configureStore` |
-| UI | Tailwind CSS, purple/lavender visual identity, responsive design, service carousel, doctor cards, hover effects, FAQ accordion |
-| Tests | React Testing Library / Vitest; Node built-in server-side unit tests |
-| Version control & hosting | GitHub-friendly layout; Render backend configuration, Vercel frontend rewrite |
+| **Frontend - Vercel** | [Open MediNest](https://medi-nest-doctor-appointment-module.vercel.app/) |
+| **Backend - Render** | [API health check](https://medinest-api.onrender.com/api/health) |
+| **Doctors API** | [View doctors JSON](https://medinest-api.onrender.com/api/doctors) |
+| **Services API** | [View services JSON](https://medinest-api.onrender.com/api/services) |
+| **API documentation** | [docs/API.md](docs/API.md) |
 
-**Note:** Email/password registration is implemented rather than Google OAuth, which is optional in the assignment (“or”). Online video consultations / functional Join calls are not included because the written requirements do not specify a meeting provider or video backend. The screenshot visual language is adapted, not copied pixel-for-pixel.
+**Production API base URL:** `https://medinest-api.onrender.com/api`
+
+The backend root URL (`https://medinest-api.onrender.com/`) may return `Route not found` because API routes are available under `/api`. Use the health-check link above to verify the service.
+
+## Features
+
+| Feature | Implementation |
+|---|---|
+| Patient registration | Name, phone, email, password; client/server validation and hashed passwords |
+| Login | JWT-based authentication, protected routes, and success notifications |
+| Patient dashboard | Profile summary, navigation, sidebar, and appointment access |
+| My profile | Update personal details and upload a profile photo (JPEG/PNG/WebP, up to 2 MB) |
+| Our Doctors | Public doctor directory, search and department filters, and featured doctors |
+| Doctor-specific booking | Select a doctor to open the booking form with doctor and department preselected |
+| Book appointment | Select date/time, department and doctor; add comments or upload an optional report |
+| My appointments | View appointment cards, filter by year/status, cancel eligible bookings, and download own reports |
+| Healthcare services | Browse services with clickable cards that guide users toward consultation booking |
+| Responsive interface | Tailwind CSS, mobile navigation, hover effects, service carousel, and FAQ accordion |
+
+Registration uses email and password rather than Google OAuth. Consultation booking is implemented; video consultations and direct diagnostic test scheduling are not included.
 
 ## Tech stack
 
-- Frontend: React, Vite, Redux Toolkit, React Redux, Redux thunk (included), React Router DOM, Tailwind CSS, Lucide React, React Hot Toast.
-- Backend: Node.js, Express, Mongoose, MongoDB Atlas, bcryptjs, JWT, Zod, Multer, Helmet, CORS, rate limiting.
-- Tests: Vitest, React Testing Library, @testing-library/user-event, Node test runner.
+- **Frontend:** React 18, Vite, Redux Toolkit, React Redux, React Router DOM, Tailwind CSS, Lucide React, React Hot Toast.
+- **Backend:** Node.js, Express.js, Mongoose, MongoDB Atlas, bcryptjs, JWT, Zod, Multer, Helmet, CORS, and rate limiting.
+- **Testing:** Vitest, React Testing Library, and Node.js built-in test runner.
+- **Deployment:** Vercel (frontend), Render (backend), and MongoDB Atlas (database).
 
-## Directory structure
+## Project structure
 
 ```text
-MediNest-Doctor-Appointment/
-├── client/
-│   ├── src/
-│   │   ├── api/                 # Typed request handling / authorized report download
-│   │   ├── app/                 # Redux store
-│   │   ├── components/          # App shell, cards, forms, FAQ, logo
-│   │   ├── features/            # Redux slices + async thunks
-│   │   ├── pages/               # Home, Doctors, Login/Signup, Dashboard, Profile, Book, Appointments, Services
-│   │   ├── utils/               # Date / formatting utilities
-│   │   └── __tests__/           # React Testing Library tests
-│   ├── vercel.json
-│   └── .env.example
-├── server/
-│   ├── src/
-│   │   ├── config/              # MongoDB connection
-│   │   ├── middleware/          # JWT authentication, multipart file controls
-│   │   ├── models/              # User, Doctor, Service, Appointment
-│   │   ├── routes/              # REST API endpoints
-│   │   └── utils/               # Zod data validation
-│   ├── tests/
-│   └── .env.example
-├── docs/
-├── render.yaml
-└── package.json                # npm workspaces
+MediNest-Doctor-Appointment-Module5-Capstone/
+|-- client/
+|   |-- src/
+|   |   |-- api/           # API client and authorized requests
+|   |   |-- app/           # Redux store
+|   |   |-- components/    # Reusable UI components
+|   |   |-- features/      # Redux slices and async thunks
+|   |   |-- pages/         # Application pages
+|   |   |-- utils/         # Shared utilities
+|   |   `-- __tests__/     # Frontend tests
+|   |-- vercel.json
+|   `-- .env.example
+|-- server/
+|   |-- src/
+|   |   |-- config/        # MongoDB configuration
+|   |   |-- middleware/    # Authentication and upload middleware
+|   |   |-- models/        # User, Doctor, Service, Appointment
+|   |   |-- routes/        # REST endpoints
+|   |   `-- utils/         # Input validation helpers
+|   |-- tests/
+|   `-- .env.example
+|-- docs/
+|   |-- API.md
+|   |-- ARCHITECTURE.md
+|   |-- DEPLOY.md
+|   |-- PROJECT_SUMMARY.md
+|   `-- TESTING.md
+|-- render.yaml
+`-- package.json          # npm workspaces
 ```
 
-## Capstone evaluation and submission materials
+## Run locally
 
-- **[Project summary](docs/PROJECT_SUMMARY.md)** — problem, target users, solution, architecture, capabilities, scope limits, and future improvements.
-- **[Rubric-specific submission checklist](docs/SUBMISSION_CHECKLIST.md)** — all 13 scoring criteria, required deliverables, live verification, and screenshot checklist.
-- **[15-minute recorded demo guide](docs/VIDEO_DEMO_SCRIPT.md)** — narration and screen-recording plan covering all 8 requested sections and 5 interview follow-ups.
-- **[Architecture and data model](docs/ARCHITECTURE.md)** — diagram and design choices.
-- **[API request examples](docs/API.md)** — endpoints, payloads and errors.
+**Requirements:** Node.js 20.19+ (Node 22 LTS recommended), npm, and a MongoDB Atlas cluster.
 
-### Required links (fill in with real published URLs before submitting)
-
-| Deliverable | Live URL |
-|---|---|
-| Frontend demo (Vercel or other provider) | **NOT DEPLOYED / INSERT REAL URL** |
-| Backend health endpoint (Render or other provider) | **NOT DEPLOYED / INSERT REAL URL** |
-| GitHub repository | **INSERT PUBLIC REPOSITORY URL** |
-| Video demonstration | **NOT RECORDED / INSERT ACCESSIBLE VIDEO URL** |
-
-Do not submit while required deliverables are missing. This package does not include an actual hosted deployment, published repository or video recording. Never claim tests or deployments passed until you verify them on your own machine/account.
-
-## Run on your Windows PC (PowerShell)
-
-**Prerequisites:** Node.js **20.19+** (recommended 22 LTS), npm, a MongoDB Atlas cluster, and internet for `npm install`.
-
-**1. Extract the ZIP** and open its root folder in VS Code. Then in PowerShell:
+1. Clone the repository and open its root directory in VS Code.
+2. Install dependencies and create local environment files:
 
 ```powershell
-cd MediNest-Doctor-Appointment
 npm install
 Copy-Item server/.env.example server/.env
 Copy-Item client/.env.example client/.env
 ```
 
-**2. Update `server/.env`:**
+3. Set these variables in `server/.env` (replace placeholders with your own values):
 
 ```env
 NODE_ENV=development
 PORT=5000
 MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@YOUR-CLUSTER.mongodb.net/medinest?retryWrites=true&w=majority
-JWT_SECRET=PUT_A_LONG_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_HERE
+JWT_SECRET=GENERATE_A_SECURE_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG
 CORS_ORIGIN=http://localhost:5173
 ```
 
-Replace the Atlas connection details, URL-encode special characters in the database password, and use a secret string with 32+ random characters. Use a dedicated Atlas database user with appropriate database permissions. Add your current IP in Atlas **Network Access** for local development. `client/.env` can stay as shown (the dev proxy points to port 5000).
+For local development, `client/.env` can leave `VITE_API_URL` empty so Vite proxies `/api` to the backend on port 5000. Keep `.env` files out of Git.
 
-**3. Start both servers:**
+4. Start the frontend and backend together:
 
 ```powershell
 npm run dev
 ```
 
-- Frontend: **http://localhost:5173**
-- Backend health: **http://localhost:5000/api/health**
-- New services/doctors are inserted **automatically** the first time the backend connects. They are illustrative/demo records.
+- **Frontend:** http://localhost:5173
+- **Backend health:** http://localhost:5000/api/health
 
-**4. Test the flow:** Browse the homepage and Our Doctors → filter/select a doctor → create account or log in (automatic after signup, selected doctor retained) → edit details/upload avatar → book appointment → check My appointments → filter by year → download report or cancel a future visit → open Services and FAQ.
+Sample doctors and services are seeded automatically when the backend initializes. After signing up, try **Our Doctors -> Choose doctor -> Book Appointment -> My Appointments**.
 
-## Doctor directory update
+## Available commands
 
-New in this version:
-
-- The homepage shows three featured specialists retrieved from `GET /api/doctors`.
-- **Our Doctors** lists all seven sample doctors, with name/specialty search and department filtering.
-- Clicking a card navigates to `/book?doctorId=...&department=...`; the booking form validates the selected ID against the actual MongoDB doctor catalog and preselects the doctor and department.
-- Visitors who aren't logged in are sent to signup with a safe return path and continue their selected doctor's booking afterward.
-- Navigation includes the Doctors page in the public homepage header, signed-in top menu, patient sidebar and dashboard quick actions.
-- See [Doctors update details](docs/DOCTORS_UPDATE.md) for routes, setup and test guidance.
-
-There are no new packages, database schema changes, or additional environment variables for the doctor directory. Doctor profiles are fictional seeded data, not validated medical providers.
-
-## Commands
-
-| Command (from repository root) | Purpose |
+| Command | Purpose |
 |---|---|
-| `npm install` | Install client and server dependencies |
-| `npm run dev` | Run Express (5000) and Vite (5173) together |
-| `npm run build` | Build production frontend in `client/dist/` |
-| `npm test` | Run backend + frontend test suites |
-| `npm run seed` | Re-run idempotent doctors/services seeds |
-| `npm start` | Run production Express server |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start client and server in development mode |
+| `npm run build` | Create the frontend production build |
+| `npm test` | Run configured frontend and backend tests |
+| `npm run seed` | Seed the sample doctors and services |
+| `npm start` | Start the Express server |
 
 ## API overview
 
-Base URL: `http://localhost:5000/api`. Send `Authorization: Bearer YOUR_JWT` to protected endpoints.
+- **Local base URL:** `http://localhost:5000/api`
+- **Production base URL:** `https://medinest-api.onrender.com/api`
+- **Protected endpoints:** Pass `Authorization: Bearer YOUR_JWT`.
 
-| Method | Path | Access | Purpose |
+| Method | Endpoint | Access | Purpose |
 |---|---|---|---|
-| GET | `/health` | Public | Uptime check |
-| POST | `/auth/register` | Public | Patient signup |
-| POST | `/auth/login` | Public | Patient login |
-| GET | `/auth/me` | Protected | Get current patient |
-| PATCH | `/users/me` | Protected | Edit profile |
-| POST | `/users/me/avatar` | Protected | Upload patient photo, field `avatar` |
-| GET | `/services` | Public | Browse hospital services |
-| GET | `/doctors` | Public | Browse sample doctors, optional `department` query |
-| GET | `/appointments?year=2027` | Protected | List patient appointments, optional year filter |
-| POST | `/appointments` | Protected | Create booking, multipart fields: `doctorId`, `scheduledAt` (ISO timestamp), `comments`, optional `report` |
-| PATCH | `/appointments/:id/cancel` | Protected | Cancel a future booked appointment |
-| GET | `/appointments/:id/report` | Protected | Download the patient's attached report |
+| GET | `/health` | Public | API health check |
+| POST | `/auth/register` | Public | Register patient |
+| POST | `/auth/login` | Public | Login |
+| GET | `/auth/me` | Protected | Current patient profile |
+| PATCH | `/users/me` | Protected | Update profile |
+| POST | `/users/me/avatar` | Protected | Upload profile photo |
+| GET | `/services` | Public | List healthcare services |
+| GET | `/doctors` | Public | List/filter doctors |
+| GET | `/appointments` | Protected | List patient's appointments (optional `year` query) |
+| POST | `/appointments` | Protected | Book appointment with optional `report` |
+| PATCH | `/appointments/:id/cancel` | Protected | Cancel an eligible appointment |
+| GET | `/appointments/:id/report` | Protected | Download own medical report |
 
-For sample request/response bodies see [docs/API.md](docs/API.md).
+See [API documentation](docs/API.md) for request formats, responses, validation, and error codes.
 
-## Deploy to Render + Vercel
+## Deployment configuration
 
-See step-by-step [docs/DEPLOY.md](docs/DEPLOY.md). The project is split into two deployable apps: Express API → **Render** and React SPA → **Vercel**. MongoDB Atlas stays external. Add environment variables in the respective hosting dashboards; do **not** commit `.env` files.
+The application is deployed as two services connected to the same MongoDB Atlas database:
 
-## Important implementation choices
+| Platform | Root directory | Build/start | Configuration |
+|---|---|---|---|
+| **Render** | `server` | `npm install` / `npm start` | `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN` |
+| **Vercel** | `client` | `npm run build`, output `dist` | `VITE_API_URL` |
 
-- **Reports and avatars:** For a self-contained student demo, images and reports are stored in MongoDB rather than Render's ephemeral filesystem. Attachments are restricted by allowed MIME types and small size limits. Use private object storage and deeper content validation for a real system.
-- **Authentication:** The JWT is stored in browser local storage for this demo; backend validates tokens on every private API call. For real patient data, review threat modeling, HTTPS enforcement, HTTP-only secure cookie sessions, MFA, consent, retention, audit logs, healthcare compliance, and role-based doctor/admin workflows before production use.
-- **Scheduling:** Seeded doctors are examples. Bookings are prevented from using an already-booked doctor/time slot; appointment time is converted from the user's local timezone to UTC for storage.
-- **Seed data:** Illustrative doctors and services, not actual availability, fees, consultation providers or clinical services.
-- **No billing:** The requirements do not request payments, so no payment gateway is included.
+Production environment variable values:
 
-## Verification note
+```env
+# Render
+CORS_ORIGIN=https://medi-nest-doctor-appointment-module.vercel.app
 
-The source has been statically parsed to check JS/JSX syntax. This workspace could **not** fetch npm packages because npm registry DNS queries failed, so dependency installation, automated test execution, and the Vite build **could not be run here**. Run `npm install`, `npm test`, and `npm run build` on your machine or CI and fix any environment-specific problems before submitting. See [docs/TESTING.md](docs/TESTING.md).
+# Vercel
+VITE_API_URL=https://medinest-api.onrender.com/api
+```
 
-### Service cards and appointment flow
+The Vercel API URL is public configuration, not a secret. Never expose `MONGODB_URI`, `JWT_SECRET`, or database passwords in frontend environment variables. Full setup details are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
-The service cards on the public home page and patient services page are interactive. Guests are directed to sign up. Signed-in patients are directed to appointment booking with an appropriate consultation department preselected where available. The selected service is shown in the booking page and included in the appointment notes. Diagnostic tests themselves are not directly scheduled through this demo's consultation booking form.
-# MediNest-Doctor-Appointment-Module5-Capstone
-MediNest is a full-stack doctor appointment booking platform built with React, Redux, Tailwind CSS, Node.js, Express.js, and MongoDB. Features include patient authentication, doctor discovery, appointment booking, profile management, healthcare services, and a responsive dashboard.
+## Security and implementation notes
+
+- Passwords are hashed, while protected routes use JWT authentication and patient-specific authorization.
+- Booking validation and database indexing help prevent duplicate active appointments for the same doctor and time.
+- Profile images and reports have file-type and size restrictions. Reports are downloaded only through an authenticated API endpoint.
+- Medical files and avatars are stored in MongoDB for this educational demo, avoiding reliance on Render's ephemeral filesystem.
+- The demo stores JWTs in browser local storage. A real patient-facing system would need additional safeguards such as secure cookie sessions, access controls, audit logs, stronger data governance, and compliance review.
+- Doctors and services are fictional demonstration data. No payments, real medical consultations, or doctor/admin portals are provided.
+
+## Documentation and testing
+
+- [Project summary](docs/PROJECT_SUMMARY.md)
+- [Architecture and database model](docs/ARCHITECTURE.md)
+- [REST API documentation](docs/API.md)
+- [Deployment guide](docs/DEPLOY.md)
+- [Testing guide](docs/TESTING.md)
+
+The project includes automated test files. Run `npm test` and `npm run build` locally or in CI to verify the current revision before submission. For the capstone demonstration, test signup/login, doctor search, appointment booking, profile updates, and appointment retrieval on the live website.
